@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fence Designer AI Agent</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">F</span>
+          <span>Fence Designer</span>
+        </a>
+        <div class="progress" aria-label="Design progress">
+          <span class="progress-step active">Site</span>
+          <span class="progress-line"></span>
+          <span class="progress-step active">Design</span>
+          <span class="progress-line"></span>
+          <span class="progress-step" id="renderProgress">Visualise</span>
+        </div>
+        <a class="home-link" href="index.html">Back home</a>
+      </header>
+
+      <main class="workspace">
+        <section class="panel control-panel">
+          <p class="eyebrow">AI planning workspace</p>
+          <h1>Design for the rules.<br />Then make it yours.</h1>
+          <p class="intro">
+            Start with the property address. The agent creates a preliminary council profile,
+            checks your dimensions, and turns your material choices into a visual concept.
+          </p>
+
+          <form id="designerForm">
+            <section class="step-block">
+              <div class="step-heading">
+                <span class="step-number">1</span>
+                <h2>Locate the property</h2>
+              </div>
+              <label for="address">Auckland property address</label>
+              <div class="address-row">
+                <input id="address" name="address" value="28 Aranui Road, Mount Wellington, Auckland" required />
+                <button class="mini-button" id="checkRules" type="button">Check rules</button>
+              </div>
+              <div class="rule-card" id="ruleCard">
+                <div class="rule-head">
+                  <strong id="authorityName">Auckland Council</strong>
+                  <span id="zoneName">Residential profile</span>
+                </div>
+                <div class="rule-grid">
+                  <div class="rule-value"><small>Boundary guide</small><b id="maxHeight">2.0 m</b></div>
+                  <div class="rule-value"><small>Front yard guide</small><b id="frontHeight">1.2 m solid</b></div>
+                  <div class="rule-value"><small>Consent signal</small><b id="consentRule">Check above 2 m</b></div>
+                </div>
+                <p class="rule-note" id="ruleNote"></p>
+              </div>
+            </section>
+
+            <section class="step-block">
+              <div class="step-heading">
+                <span class="step-number">2</span>
+                <h2>Set the project dimensions</h2>
+              </div>
+              <div class="field-grid">
+                <div>
+                  <label for="position">Fence position</label>
+                  <select id="position" name="position">
+                    <option value="front">Front boundary</option>
+                    <option value="side" selected>Side boundary</option>
+                    <option value="rear">Rear boundary</option>
+                    <option value="pool">Pool enclosure</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="height">Height (metres)</label>
+                  <input id="height" name="height" type="number" min="0.9" max="2.5" step="0.1" value="1.8" />
+                </div>
+              </div>
+              <div class="field-grid">
+                <div>
+                  <label for="length">Length (metres)</label>
+                  <input id="length" name="length" type="number" min="3" max="150" step="1" value="18" />
+                </div>
+                <div>
+                  <label for="budget">Budget (NZD)</label>
+                  <input id="budget" name="budget" type="number" min="1000" step="500" value="12000" />
+                </div>
+              </div>
+            </section>
+
+            <section class="step-block">
+              <div class="step-heading">
+                <span class="step-number">3</span>
+                <h2>Choose a style and material</h2>
+              </div>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="style" value="horizontal" checked />
+                  <span class="choice-visual visual-horizontal"></span>
+                  <strong>Horizontal slat</strong>
+                  <small>Warm + architectural</small>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="style" value="vertical" />
+                  <span class="choice-visual visual-vertical"></span>
+                  <strong>Vertical batten</strong>
+                  <small>Modern + rhythmic</small>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="style" value="picket" />
+                  <span class="choice-visual visual-picket"></span>
+                  <strong>Classic picket</strong>
+                  <small>Open + welcoming</small>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="style" value="panel" />
+                  <span class="choice-visual visual-panel"></span>
+                  <strong>Privacy panel</strong>
+                  <small>Quiet + secluded</small>
+                </label>
+              </div>
+
+              <label class="material-label">Material</label>
+              <div class="material-options">
+                <label class="material-chip">
+                  <input type="radio" name="material" value="cedar" checked />
+                  <span><i class="swatch swatch-cedar"></i>Cedar timber</span>
+                </label>
+                <label class="material-chip">
+                  <input type="radio" name="material" value="pine" />
+                  <span><i class="swatch swatch-pine"></i>Treated pine</span>
+                </label>
+                <label class="material-chip">
+                  <input type="radio" name="material" value="aluminium" />
+                  <span><i class="swatch swatch-aluminium"></i>Aluminium</span>
+                </label>
+                <label class="material-chip">
+                  <input type="radio" name="material" value="composite" />
+                  <span><i class="swatch swatch-composite"></i>Composite</span>
+                </label>
+              </div>
+
+              <button class="primary-button" type="submit">
+                Generate fence concept <span>→</span>
+              </button>
+            </section>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="preview-head">
+            <div>
+              <h2 id="conceptTitle">Your property concept</h2>
+              <p id="conceptSubtitle">Set the address and preferences to create a visual plan.</p>
+            </div>
+            <span class="status-badge" id="statusBadge">Ready to design</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <iframe
+              class="site-view"
+              id="siteView"
+              title="Property location view"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <canvas id="fenceCanvas" width="1200" height="675" aria-label="Generated fence concept image"></canvas>
+            <span class="render-label" id="renderLabel">Enter address for site view</span>
+            <div class="empty-note" id="emptyNote">
+              <div>
+                <strong>Locate the property.</strong>
+                <span>Enter an address and click “Check rules” to load the real site.</span>
+              </div>
+            </div>
+            <div class="view-switcher" id="viewSwitcher" aria-label="Preview view">
+              <button class="active" type="button" data-view="site">Site view</button>
+              <button type="button" data-view="concept">Fence concept</button>
+            </div>
+            <div class="canvas-actions">
+              <button class="secondary-button" type="button" id="alternateView">Alternate view</button>
+              <button class="secondary-button" type="button" id="downloadImage">Download PNG</button>
+            </div>
+          </div>
+
+          <div class="results">
+            <article class="result-card">
+              <h3>Agent recommendation</h3>
+              <p id="recommendation">
+                Once generated, this section explains the design choice, construction approach,
+                cost range, and whether the selected height conflicts with the preliminary rule profile.
+              </p>
+              <div class="compliance" id="complianceBox">
+                <b id="complianceTitle">Preliminary planning check</b>
+                <span id="complianceText">Enter an address and generate a concept to begin.</span>
+              </div>
+            </article>
+
+            <article class="result-card">
+              <h3>Project snapshot</h3>
+              <div class="spec-list">
+                <div class="spec"><small>Material</small><strong id="specMaterial">—</strong></div>
+                <div class="spec"><small>Style</small><strong id="specStyle">—</strong></div>
+                <div class="spec"><small>Estimated range</small><strong id="specCost">—</strong></div>
+                <div class="spec"><small>Post spacing</small><strong id="specSpacing">—</strong></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatPanel">
+      <span class="chat-launcher-icon" aria-hidden="true">✦</span>
+      <span>Design with AI</span>
+      <span class="chat-notification" id="chatNotification">1</span>
+    </button>
+
+    <aside class="chat-panel" id="chatPanel" aria-label="Fence design assistant" aria-hidden="true">
+      <header class="chat-header">
+        <div class="chat-agent">
+          <span class="chat-avatar" aria-hidden="true">F</span>
+          <div>
+            <strong>Fence Design Agent</strong>
+            <span><i></i> Online · planning assistant</span>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+      </header>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="chat-message bot">
+          <span class="message-avatar" aria-hidden="true">F</span>
+          <div class="message-bubble">
+            Tell me what fence you need. You can write naturally, for example:
+            “At 28 Aranui Road, I need an 18 m cedar privacy fence, 1.8 m high, on the side boundary.”
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-suggestions" id="chatSuggestions">
+        <button type="button" data-message="I want more privacy in my back garden">More privacy</button>
+        <button type="button" data-message="Help me choose the most affordable material">Lower cost</button>
+        <button type="button" data-message="Check whether a 2 metre front fence is allowed">Check rules</button>
+      </div>
+
+      <form class="chat-form" id="chatForm">
+        <label class="sr-only" for="chatInput">Describe your fence requirements</label>
+        <textarea
+          id="chatInput"
+          rows="1"
+          placeholder="Describe your fence, address, size or budget…"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" aria-label="Send message">↑</button>
+      </form>
+      <p class="chat-disclaimer">Planning guidance is preliminary and should be confirmed before construction.</p>
+    </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
